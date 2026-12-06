@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <main class="container">
+    <head>
+        <title> My booklister </title>
+        <link rel="stylesheet" href="{{ url_for ('static', filename='styles.css') }}">
+    </head>
+
+    <body> 
+        <h1>My Booklist</h1>
+        <h3>Total Needed: ₹{{ total_needed }}</h3>
+        <div class="filter-bar">
+            <a href="/?status=all" class="filter-btn {% if status == 'all'%} active {% endif %}">All</a>
+            <a href="/?status=not_owned" class="filter-btn {% if status == 'not_owned'%} active {% endif %}">Not Owned</a>
+            <a href="/?status=owned" class="filter-btn {%if status == 'owned'%} active {% endif %}"> Owned</a>
+        </div>
+        {% for book in books %}
+        <div class="book-card {% if book.owned %} owned {%endif%}">
+            <h4>{{ book.title }}</h4>
+            <p>Author: {{ book.author }}</p>
+            <p>Price: ₹{{ book.price }}</p>
+            <p>Status: {% if book.owned %} Owned {% else %} Not Owned {% endif %}</p>
+            <div class="action">
+                <form action="/toggle/{{ book.id  }}" method = "POST">
+                    <button class="btn-primary" type="submit">{% if book.owned %} Mark as Not Owned {% else %} Mark as Owned {%endif%}</button>
+                </form>
+                <form action="/delete/{{ book.id  }}" method = "POST">
+                    <button class="btn-delete" type="submit">Delete from list</button>
+                </form>
+                <a href="/edit/{{ book.id }}" class="btn-edit">Edit</a>
+            </div>
+        </div>
+        {% endfor %}
+        
+
+        <form method="POST">
+            <input name="title" placeholder="Title" required>
+            <input name="price" placeholder="Price" required type="number">
+            <input name="author" placeholder="Author" required>
+            <button type="submit" class="btn-primary">Add Book</button>
+        </form>
+    </body>
+    </main>
+</html>

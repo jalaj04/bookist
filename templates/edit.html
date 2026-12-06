@@ -1,0 +1,24 @@
+<html>
+    <main class="container">
+    <head>
+        <title>My booklister</title>
+        <link rel="stylesheet" href="{{  url_for('static', filename='styles.css') }}">
+    </head>
+    <body>
+        <h1>Edit Book</h1>
+        <div class="book-card">
+        <form method="POST">
+            <label for="title">Title</label>
+            <input name="title" placeholder="Title" value="{{  book.title  }}" class="edit-i">
+            <label for="author">Author</label>
+            <input name="author" placeholder="Author" value="{{  book.author  }}" class="edit-i">
+            <label for="price">Price</label>
+            <input name="price" placeholder="Price" type="number" value="{{  book.price  }}" class="edit-i">
+            <button type="submit" class="btn-primary">Save Changes</button>
+            <a href="/" class="btn-edit">Cancel</a>
+        </form>
+        </div>
+    </body>
+
+    </main>
+</html>

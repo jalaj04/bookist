@@ -1,0 +1,93 @@
+.container {
+    max-width: 700px;
+    margin: 40px auto;
+}
+
+.book-card{
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: solid 1px #e2d9c8;
+    background: #FFFDF9
+}
+
+.book-card.owned{
+    border-left: 4px solid #4a6b53;
+    opacity: 0.8;
+}
+
+.action{
+    display: flex;
+    gap: 8px;
+}
+
+body{
+    background: #f6f1e7;
+    color: #2c241e;
+}
+
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+ 
+.muted{
+    color: #6e6259
+}
+
+.btn-primary{
+    background-color: #7c4a2d;
+    color: #FFFDF9;
+}
+
+.btn-delete{
+    background-color: #a64d30;
+    color: #FFFDF9;
+}
+
+.actions{
+    display: flex;
+    gap: 8px;
+}
+
+input{
+    padding: 8px 10px;
+    border: solid 1px #e2d9c8;
+    border-radius: 6px;
+}
+
+.btn-edit{
+    text-decoration:none;
+    color: #6e6259;
+}
+
+.edit-i{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.filter-bar{
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.filter-btn {
+    text-decoration: none;
+    color: #2c241e;
+    background-color: #FFFDF9;
+    border: 1px solid #e2d9c8;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 14px;
+}
+.filter-btn.active {
+    border-color: #7c4a2d;
+    background-color: #7c4a2d;
+    color: #FFFDF9;
+}
