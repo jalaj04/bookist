@@ -1,0 +1,5 @@
+__pychache/
+venv/
+*.pyc/
+.DS_Store
+books.db
