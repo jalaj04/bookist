@@ -1,6 +1,9 @@
 # My Booklister
 
-A minimalist, warm-paper themed app which you can use to keep track of your book wishlist.
+A minimalist, warm-paper themed app which you can use to keep track of your book wishlist. 
+
+## Description (in my words)
+Booklister is an that I made because I myself faced the problem of setting up a wishlist. I would constantly lose track of books that I wanted to buy, or leave them sitting in an online cart for so long that I would completely forgot them by the time I actually had money and it was the time to buy books. Booklister fixes that by keeping everything in one place. I made it to use myself and anyone else can download and run it too. 
 
 **Live Demo:** [Click Me](https://jalaj.pythonanywhere.com)
 
