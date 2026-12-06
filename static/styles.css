@@ -77,6 +77,11 @@ input{
     margin-bottom: 16px;
 }
 
+.search_i{
+    width: 240px;
+    margin-bottom: 16px;
+}
+
 .filter-btn {
     text-decoration: none;
     color: #2c241e;

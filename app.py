@@ -30,15 +30,22 @@ def index():
         conn.close()
         return redirect(url_for("index"))
     status = request.args.get("status", "all")
-    if status == "owned":
-        books = conn.execute("SELECT * FROM books WHERE owned = ?", (1,)).fetchall()
-    elif status == "not_owned":
-        books = conn.execute("SELECT * FROM books WHERE owned = ?", (0,)).fetchall()
+    q = request.args.get("q", "").strip()
+    if q:
+        books = conn.execute("SELECT * FROM books WHERE title LIKE ? or author LIKE ?", (f"%{q}%", f"%{q}%")).fetchall()
+    elif status in ("owned", "not_owned"):
+        if status == "owned":
+            books = conn.execute("SELECT * FROM books WHERE owned = ?", (1,)).fetchall()
+        elif status == "not_owned":
+            books = conn.execute("SELECT * FROM books WHERE owned = ?", (0,)).fetchall()
+        else:
+            books = conn.execute("SELECT * FROM books").fetchall()
     else:
         books = conn.execute("SELECT * FROM books").fetchall()
     total_needed = sum(book["price"] for book in books if not book["owned"])
+    
     conn.close()
-    return render_template("index.html", books=books, total_needed=total_needed, status=status)
+    return render_template("index.html", books=books, total_needed=total_needed, status=status, q=q)
 
 @app.route("/toggle/<int:book_id>", methods=["POST"])
 def update(book_id):

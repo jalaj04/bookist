@@ -14,6 +14,13 @@
             <a href="/?status=not_owned" class="filter-btn {% if status == 'not_owned'%} active {% endif %}">Not Owned</a>
             <a href="/?status=owned" class="filter-btn {%if status == 'owned'%} active {% endif %}"> Owned</a>
         </div>
+        <form action="/" method="GET">
+            <input name="q" placeholder="Search Titles or Authors..." value="{{ q }}" class="search_i">
+            <button name="search" class="btn-primary">Search</button>
+            {% if q %}
+                <button type="submit" class="btn-primary">Clear</button>
+            {% endif %}
+        </form>
         {% for book in books %}
         <div class="book-card {% if book.owned %} owned {%endif%}">
             <h4>{{ book.title }}</h4>
