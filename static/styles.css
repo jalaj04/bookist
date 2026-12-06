@@ -100,3 +100,9 @@ input{
 .sort-bar{
     margin-bottom: 16px;
 }
+
+.empty-state{
+    margin: 24px 0;
+    font-style: italic;
+    color: rgb(137, 130, 128)
+}

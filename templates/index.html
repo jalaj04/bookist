@@ -40,12 +40,20 @@
                 <form action="/toggle/{{ book.id  }}" method = "POST">
                     <button class="btn-primary" type="submit">{% if book.owned %} Mark as Not Owned {% else %} Mark as Owned {%endif%}</button>
                 </form>
-                <form action="/delete/{{ book.id  }}" method = "POST">
+                <form action="/delete/{{ book.id  }}" method = "POST" onsubmit="return confirm('Are you sure you want to delete this book from the list?');">
                     <button class="btn-delete" type="submit">Delete from list</button>
                 </form>
                 <a href="/edit/{{ book.id }}" class="btn-edit">Edit</a>
             </div>
         </div>
+        {% else %}
+            <p class="empty-state">
+                {% if q %}
+                    No books found matching "{{ q }}"
+                {% else %}
+                    You haven't added any books yet. Add one below!
+                {%endif%}
+            </p>
         {% endfor %}
         
 
