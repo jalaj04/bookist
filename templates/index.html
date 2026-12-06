@@ -18,9 +18,18 @@
             <input name="q" placeholder="Search Titles or Authors..." value="{{ q }}" class="search_i">
             <button name="search" class="btn-primary">Search</button>
             {% if q %}
-                <button type="submit" class="btn-primary">Clear</button>
+                <a href="/">Clear</a>
             {% endif %}
         </form>
+
+        <div class="sort-bar">
+            <span>Sort by:</span>
+            <a href="/?status={{ status }}&q={{ q }}&sort=price_asc" class="filter-btn {% if sort == 'price_asc' %} active {%endif%}">Price Low to High</a>
+            <a href="/?status={{ status }}&q={{ q }}&sort=price_desc" class="filter-btn {% if sort == 'price_desc' %} active {%endif%}">Price High to Low</a>
+            <a href="/?status={{ status }}&q={{ q }}&sort=title " class="filter-btn {% if sort == 'title' %} active {%endif%}">Title</a>
+            
+        </div>
+
         {% for book in books %}
         <div class="book-card {% if book.owned %} owned {%endif%}">
             <h4>{{ book.title }}</h4>

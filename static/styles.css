@@ -96,3 +96,7 @@ input{
     background-color: #7c4a2d;
     color: #FFFDF9;
 }
+
+.sort-bar{
+    margin-bottom: 16px;
+}

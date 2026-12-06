@@ -29,23 +29,29 @@ def index():
         conn.commit()
         conn.close()
         return redirect(url_for("index"))
+    
+    sort = request.args.get("sort", "default")
+    order = {"price_asc": "ORDER BY price ASC", "price_desc": "ORDER BY price DESC", "title": "ORDER BY title COLLATE NOCASE ASC"}
+    order_clause = order.get(sort, "")
     status = request.args.get("status", "all")
     q = request.args.get("q", "").strip()
     if q:
-        books = conn.execute("SELECT * FROM books WHERE title LIKE ? or author LIKE ?", (f"%{q}%", f"%{q}%")).fetchall()
+        books = conn.execute(f"SELECT * FROM books WHERE title LIKE ? or author LIKE ? {order_clause}", (f"%{q}%", f"%{q}%")).fetchall()
     elif status in ("owned", "not_owned"):
         if status == "owned":
-            books = conn.execute("SELECT * FROM books WHERE owned = ?", (1,)).fetchall()
+            books = conn.execute(f"SELECT * FROM books WHERE owned = ? {order_clause}", (1,)).fetchall()
         elif status == "not_owned":
-            books = conn.execute("SELECT * FROM books WHERE owned = ?", (0,)).fetchall()
+            books = conn.execute(f"SELECT * FROM books WHERE owned = ? {order_clause}", (0,)).fetchall()
         else:
             books = conn.execute("SELECT * FROM books").fetchall()
     else:
-        books = conn.execute("SELECT * FROM books").fetchall()
+        books = conn.execute(f"SELECT * FROM books {order_clause}").fetchall()
     total_needed = sum(book["price"] for book in books if not book["owned"])
+
+    
     
     conn.close()
-    return render_template("index.html", books=books, total_needed=total_needed, status=status, q=q)
+    return render_template("index.html", books=books, total_needed=total_needed, status=status, q=q, sort=sort)
 
 @app.route("/toggle/<int:book_id>", methods=["POST"])
 def update(book_id):
